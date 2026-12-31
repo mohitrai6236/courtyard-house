@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <link rel="icon" href="data:,">
 <title>Courtyard house walk</title>
 <meta name="robots" content="noindex">
@@ -14,15 +15,20 @@
 <meta property="og:image" content="https://mohitrai6236.github.io/courtyard-house/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A 3D house you walk through in the browser. Move with arrow keys, W A S D, an on-screen controller, touch or a gamepad, tap a room on the floor plan to walk there, or take a tour. A bright one-storey house with a courtyard, five furnished rooms, a bathroom, garden and pool. Similar to a virtual house tour, architectural walkthrough or first-person walking game.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="preload" href="house.bin?v=3a312599" as="fetch" crossorigin>
+<link rel="modulepreload" href="./vendor/three.module.min.js">
 <style>
 /* layout idea: the house fills the screen; every control is a small drawing-sheet label pinned to a corner */
 :root{color-scheme:light;--pine:#14211c;--pine-soft:#22332c;--plaster:#f6f4ee;--line:#c9cfc6;--rug:#d65a38;--pool:#1f7f80;--mute:#5d6b63;--font:"Familjen Grotesk","Segoe UI",system-ui,sans-serif;--gap:16px;--ink:var(--pine)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;background:#cfdadb;color:var(--ink);font:500 15px/1.4 var(--font);overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+html,body{height:100%;margin:0;-webkit-touch-callout:none;background:#cfdadb;color:var(--ink);font:500 15px/1.4 var(--font);overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 #view3d{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #view3d:active{cursor:grabbing}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+#poster{position:fixed;inset:0;background:url(start-wide.webp?v=b7b61f6a) center/cover;pointer-events:none}@media (max-aspect-ratio:3/4){#poster{background-image:url(start-tall.webp?v=d18e5cec)}}
+#poster,#view3d{transition:opacity .5s}#view3d{position:fixed;opacity:0}[data-live="1"] #view3d{opacity:1}[data-mode=walk] #poster{opacity:0}
+#rest{position:fixed;left:0;top:0;right:0;height:3px;background:var(--rug);transform:scaleX(0);transform-origin:0 50%;transition:transform .2s,opacity .6s}[data-full="1"] #rest,body:has(#start) #rest{opacity:0}
+button{touch-action:manipulation;font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 :focus-visible{outline:3px solid var(--rug);outline-offset:2px}
 .sheet{background:var(--plaster);border-radius:6px;box-shadow:0 1px 0 #0002,0 8px 24px #14211c2e}
 #where{position:fixed;left:var(--gap);top:var(--gap);padding:9px 14px 10px;max-width:calc(100vw - 190px);border-left:5px solid var(--rug);border-radius:3px 6px 6px 3px}
@@ -70,10 +76,11 @@ kbd{font:600 13px/1 var(--font);min-width:24px;height:24px;display:inline-grid;p
 @media (min-width:761px){[data-mode=above] #start{left:calc(var(--gap) + 0px);transform:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
-<body data-mode="above" data-bytes="13600000" data-pics="179">
+<body data-mode="above" data-first="2136371" data-bytes="5430436">
+<div id="poster"></div>
 <canvas id="view3d" aria-label="3D view of the house"></canvas>
+<div id="rest"></div>
 <div id="where" class="sheet" aria-live="polite"><b>Courtyard house</b><i>Loading the rooms</i></div>
 <div id="tools" class="sheet">
   <button id="tour" aria-pressed="false" title="Walk through every room (T)"><svg viewBox="0 0 24 24"><path d="M5 19c0-4 5-3 5-7S5 9 5 5M14 5h5v5M19 5l-7 7M14 19h5"/></svg><span>Tour</span></button>
@@ -97,6 +104,6 @@ kbd{font:600 13px/1 var(--font);min-width:24px;height:24px;display:inline-grid;p
   <button id="go" disabled><i id="bar"></i><span class="w">Loading the house</span><span class="a">Walk in</span></button>
   <p id="note"></p>
 </section>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=d3033d46"></script>
 </body>
 </html>
